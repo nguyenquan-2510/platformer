@@ -1,2 +1,3 @@
 # platformer
-My platformer game :)
+
+My platformer game made with love2d
