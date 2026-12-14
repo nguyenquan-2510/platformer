@@ -1,8 +1,9 @@
 local game = {}
 
-game.virtual_width = 1920
-game.virtual_height = 1080
+game.virtual_width = 32 * 18
+game.virtual_height = 18 * 18
 
+-- Create the game canva
 function game.init_canva()
     game.canva =  love.graphics.newCanvas(game.virtual_width, game.virtual_height)
 end
@@ -11,11 +12,13 @@ function game.begin_drawing()
     -- Background color
     love.graphics.clear(0, 1, 0, 1)
 
+    -- Everything should be drawn onto the canva
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
     love.graphics.clear(1, 1, 1, 1)
 end
 
+-- Draw everything to the main screen
 function game.end_drawing()
     local screen_width, screen_height = love.graphics:getDimensions()
     game.scale = math.min(screen_width / game.virtual_width, screen_height / game.virtual_height)
