@@ -13,9 +13,10 @@ local map = require "map"
 
 
 function love.load()
+    WORLD = love.physics.newWorld(0, 0, true)
     game.init_canva()
     player.load()
-    MAP1 = map.new(nil, nil)
+    MAP1 = map.new(nil, WORLD)
 end
 
 function love.update(dt)

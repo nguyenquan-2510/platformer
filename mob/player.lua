@@ -58,10 +58,12 @@ end
 local time = 0
 player.animate = function (dt)
     -- Set animation state
-    if player.vx ~= 0 then
-        player.current_state = "run"
-    else
-        player.current_state = "idle"
+    local state = player.vx ~= 0 and "run" or "idle"
+    if state ~= player.current_state then
+        player.current_state = state
+        player.animation.frame_id = 1
+        player.animation.current = player.animation[state].frames[1]
+        time = 0
     end
     time = time + dt
     if time >= player.animation.interval then
