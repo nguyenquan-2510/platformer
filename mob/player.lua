@@ -3,7 +3,7 @@ local player = {}
 
 local img = love.graphics.newImage("assets/character.png")
 
-function player.load()
+function player.load(world)
     player.x = 100
     player.y = 100
     player.height = 100
@@ -42,7 +42,12 @@ function player.load()
     player.acceleration = 600
     player.gravity = 1000
     player.friction = 300
+
     -- Physics declaration
+    player.physics = {}
+    player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
+    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, 12, 12, -12, 12)
+    player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 end
 
 function player.update(dt)
@@ -53,6 +58,11 @@ end
 function player.draw()
     local ox, oy = player.width/2, player.height/2
     love.graphics.draw(img, player.animation.current, player.x, player.y, player.rotation, player.scale_x, player.scale_y, ox, oy)
+
+    -- Player hitbox
+    love.graphics.setColor(1, 0, 0, 1)
+    love.graphics.polygon("line", player.physics.body:getWorldPoints(player.physics.shape:getPoints()))
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
 local time = 0
@@ -92,9 +102,17 @@ function player.move(dt)
         end
     end
 
-    -- These set position code should be removed when i have added physics to the player 
-    player.x = player.x + player.vx * dt
-    player.y = player.y + player.vy * dt
+    player.physics.body:setLinearVelocity(player.vx, player.vy)
+
+    -- These set position code should be removed when i have added physics to the player
+    player.x, player.y = player.physics.body:getPosition()
+    player.rotation = player.physics.body:getAngle()
+end
+
+function player.keypressed(key)
+    if key == "up" or key == "w" then
+        player.physics.body:applyLinearImpulse(0, -1000)
+    end
 end
 
 return player
