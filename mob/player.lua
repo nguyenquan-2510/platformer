@@ -9,6 +9,9 @@ function player.load()
     player.height = 100
     player.width = 24
     player.height = 24
+    player.rotation = 0
+    player.scale_x = 1
+    player.scale_y = 1
     
     -- Create animation frames
     player.animation = {}
@@ -30,10 +33,24 @@ function player.load()
     player.current_state = player.animation.list[2]
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
+    -- End animation stuff
+
+    -- Movement stuff
+    player.vx, player.vy = 0, 0
+    player.max_speed = 200 -- For vx, vy limit
+    player.acceleration = 600
+    player.gravity = 1000
+    player.friction = 300
+    -- Physics declaration
 end
 
 function player.update(dt)
     player.animate(dt)
+    player.move(dt)
+end
+
+function player.draw()
+    love.graphics.draw(img, player.animation.current, player.x, player.y, player.rotation, player.scale_x, player.scale_y)
 end
 
 local time = 0
@@ -49,8 +66,25 @@ player.animate = function (dt)
     end
 end
 
-function player.draw()
-    love.graphics.draw(img, player.animation.current, player.x, player.y)
+function player.move(dt)
+    local keydown = love.keyboard.isDown
+    if keydown("right", "d") then
+        player.vx = math.min(player.vx + player.acceleration * dt, player.max_speed)
+        player.scale_x = -1
+    elseif keydown("left", "a") then
+        player.vx = math.max(player.vx - player.acceleration * dt, -player.max_speed)
+        player.scale_x = 1
+    else
+        if player.vx > 0 then
+            player.vx = math.max(0, player.vx - player.friction * dt)
+        elseif player.vx < 0 then
+            player.vx = math.min(0, player.vx + player.friction * dt)
+        end
+    end
+
+    -- These set position code should be removed when i have added physics to the player 
+    player.x = player.x + player.vx * dt
+    player.y = player.y + player.vy * dt
 end
 
 return player
