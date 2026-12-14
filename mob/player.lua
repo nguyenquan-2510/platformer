@@ -3,6 +3,7 @@ local player = {}
 
 local img = love.graphics.newImage("assets/character.png")
 
+-- Callback function
 function player.load(world)
     player.x = 100
     player.y = 100
@@ -12,7 +13,7 @@ function player.load(world)
     player.rotation = 0
     player.scale_x = 1
     player.scale_y = 1
-    
+
     -- Create animation frames
     player.animation = {}
     player.animation.idle = { frames = {}, total = 1 }
@@ -38,16 +39,24 @@ function player.load(world)
 
     -- Movement stuff
     player.vx, player.vy = 0, 0
-    player.max_speed = 200 -- For vx, vy limit
-    player.acceleration = 600
+    player.max_speed = 300 -- For vx, vy limit
+    player.acceleration = 800
     player.gravity = 1000
     player.friction = 300
 
     -- Physics declaration
     player.physics = {}
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, 12, 12, -12, 12)
+    player.physics.shape = love.physics.newPolygonShape(-4, -12, 4, -12, 12, -4, 12, 4, 4, 12, -4, 12, -12, 4, -12, -4)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
+
+    -- Physical body properties
+    player.physics.fixture:setFriction(0)
+    player.physics.body:setGravityScale(0)
+    player.physics.body:setFixedRotation(true)
+
+    -- Useful properties
+    player.on_ground = false
 end
 
 function player.update(dt)
@@ -65,6 +74,13 @@ function player.draw()
     love.graphics.setColor(1, 1, 1, 1)
 end
 
+function player.keypressed(key)
+    if key == "up" or key == "w" then
+        player.vy = -300
+    end
+end
+
+-- Methods
 local time = 0
 player.animate = function (dt)
     -- Set animation state
@@ -102,6 +118,7 @@ function player.move(dt)
         end
     end
 
+    player.vy = player.vy + player.gravity * dt
     player.physics.body:setLinearVelocity(player.vx, player.vy)
 
     -- These set position code should be removed when i have added physics to the player
@@ -109,10 +126,8 @@ function player.move(dt)
     player.rotation = player.physics.body:getAngle()
 end
 
-function player.keypressed(key)
-    if key == "up" or key == "w" then
-        player.physics.body:applyLinearImpulse(0, -1000)
-    end
+function player.begin_contact(a, b, contact)
+    -- Waiting here !
 end
 
 return player

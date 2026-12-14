@@ -13,7 +13,10 @@ local map = require "map"
 
 
 function love.load()
-    WORLD = love.physics.newWorld(0, 5000, true)
+    -- World initialization
+    WORLD = love.physics.newWorld(0, 2500, true)
+    WORLD:setCallbacks(begin_contact, end_contact, pre_solve)
+
     game.init_canva()
     player.load(WORLD)
     MAP1 = map.new("maps/lua/map1.lua", WORLD)
@@ -35,4 +38,14 @@ end
 
 function love.keypressed(key)
     player.keypressed(key)
+end
+
+function begin_contact(a, b, contact)
+    player.begin_contact(a, b, contact)
+end
+
+function end_contact(a, b, contact)
+end
+
+function pre_solve(a, b, contact)
 end
