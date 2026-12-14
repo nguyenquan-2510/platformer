@@ -5,9 +5,10 @@ local img = love.graphics.newImage("assets/character.png")
 
 function player.load()
     player.x = 100
+    player.y = 100
     player.height = 100
-    player.width = 20
-    player.height = 25
+    player.width = 24
+    player.height = 24
     
     -- Create animation frames
     player.animation = {}
@@ -26,7 +27,7 @@ function player.load()
         end
     end
 
-    player.current_state = player.animation.list[1]
+    player.current_state = player.animation.list[2]
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
 end
