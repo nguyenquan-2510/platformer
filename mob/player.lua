@@ -30,7 +30,8 @@ function player.load()
         end
     end
 
-    player.current_state = player.animation.list[2]
+    ---@type "run" | "idle"
+    player.current_state = "run"
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
     -- End animation stuff
@@ -50,11 +51,18 @@ function player.update(dt)
 end
 
 function player.draw()
-    love.graphics.draw(img, player.animation.current, player.x, player.y, player.rotation, player.scale_x, player.scale_y)
+    local ox, oy = player.width/2, player.height/2
+    love.graphics.draw(img, player.animation.current, player.x, player.y, player.rotation, player.scale_x, player.scale_y, ox, oy)
 end
 
 local time = 0
 player.animate = function (dt)
+    -- Set animation state
+    if player.vx ~= 0 then
+        player.current_state = "run"
+    else
+        player.current_state = "idle"
+    end
     time = time + dt
     if time >= player.animation.interval then
         time = time - player.animation.interval
