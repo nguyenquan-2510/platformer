@@ -125,9 +125,10 @@ function player.move(dt)
     elseif player.vy > 0 then
         player.vy = 0
     end
+
     player.physics.body:setLinearVelocity(player.vx, player.vy)
 
-    -- These set position code should be removed when i have added physics to the player
+    -- Sync physics
     player.x, player.y = player.physics.body:getPosition()
     player.rotation = player.physics.body:getAngle()
 end
@@ -143,12 +144,12 @@ function player.check_ground()
             end
 
             if ny > 0.5 then
-                player.on_ground = true
-            else
-                player.on_ground = false
+                return true
             end
         end
     end
+
+    return false
 end
 
 function player.begin_contact(a, b, contact)
