@@ -5,9 +5,9 @@ local img = love.graphics.newImage("assets/character.png")
 
 -- Callback function
 function player.load(world)
-    player.x = 250
+    -- General properties
+    player.x = 100
     player.y = 50
-    player.height = 100
     player.width = 24
     player.height = 24
     player.rotation = 0
@@ -39,10 +39,11 @@ function player.load(world)
 
     -- Movement stuff
     player.vx, player.vy = 0, 0
-    player.max_speed = 300 -- For vx, vy limit
-    player.acceleration = 800
-    player.gravity = 1000
-    player.friction = 300
+    player.max_speed = 150 -- For vx, vy limit
+    player.acceleration = 900
+    player.gravity = 1600
+    player.friction = 1200
+    player.jump_amount = 420
 
     -- Physics declaration
     player.physics = {}
@@ -78,7 +79,7 @@ end
 function player.keypressed(key)
     if key == "up" or key == "w" then
         if player.on_ground then
-            player.vy = -360
+            player.vy = -player.jump_amount
         end
     end
 end
