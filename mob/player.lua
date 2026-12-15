@@ -5,8 +5,8 @@ local img = love.graphics.newImage("assets/character.png")
 
 -- Callback function
 function player.load(world)
-    player.x = 100
-    player.y = 100
+    player.x = 250
+    player.y = 50
     player.height = 100
     player.width = 24
     player.height = 24
@@ -47,7 +47,7 @@ function player.load(world)
     -- Physics declaration
     player.physics = {}
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(-4, -12, 4, -12, 12, -4, 12, 4, 4, 12, -4, 12, -12, 4, -12, -4)
+    player.physics.shape = love.physics.newPolygonShape(-12, 12, 12, 12, 12, -12, -12, -12)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 
     -- Physical body properties
@@ -62,6 +62,7 @@ end
 function player.update(dt)
     player.animate(dt)
     player.move(dt)
+    print("[DEBUG] [vy] [Player's Y velocity] [" .. player.vy .. "]")
 end
 
 function player.draw()
@@ -128,6 +129,13 @@ end
 
 function player.begin_contact(a, b, contact)
     -- Waiting here !
+    local player_hitbox = player.physics.fixture
+    if a == player_hitbox then
+        local nx, ny = contact:getNormal()
+        if ny > 0 then
+            player.vy = 0
+        end
+    end
 end
 
 return player
