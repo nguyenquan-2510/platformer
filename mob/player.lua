@@ -77,7 +77,9 @@ end
 
 function player.keypressed(key)
     if key == "up" or key == "w" then
-        player.vy = -300
+        if player.on_ground then
+            player.vy = -360
+        end
     end
 end
 
