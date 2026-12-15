@@ -45,6 +45,7 @@ function begin_contact(a, b, contact)
 end
 
 function end_contact(a, b, contact)
+    player.end_contact(a, b, contact)
 end
 
 function pre_solve(a, b, contact)

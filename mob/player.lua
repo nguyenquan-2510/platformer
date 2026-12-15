@@ -119,7 +119,9 @@ function player.move(dt)
         end
     end
 
-    player.vy = player.vy + player.gravity * dt
+    if not player.on_ground then
+        player.vy = player.vy + player.gravity * dt
+    end
     player.physics.body:setLinearVelocity(player.vx, player.vy)
 
     -- These set position code should be removed when i have added physics to the player
@@ -128,12 +130,22 @@ function player.move(dt)
 end
 
 function player.begin_contact(a, b, contact)
-    -- Waiting here !
     local player_hitbox = player.physics.fixture
     if a == player_hitbox then
         local nx, ny = contact:getNormal()
         if ny > 0 then
             player.vy = 0
+            player.on_ground = true
+        end
+    end
+end
+
+function player.end_contact(a, b, contact)
+    local player_hitbox = player.physics.fixture
+    if a == player_hitbox then
+        local nx, ny = contact:getNormal()
+        if ny > 0 then
+            player.on_ground = false
         end
     end
 end
