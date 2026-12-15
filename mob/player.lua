@@ -119,8 +119,11 @@ function player.move(dt)
         end
     end
 
+    player.on_ground = player.check_ground()
     if not player.on_ground then
         player.vy = player.vy + player.gravity * dt
+    elseif player.vy > 0 then
+        player.vy = 0
     end
     player.physics.body:setLinearVelocity(player.vx, player.vy)
 
@@ -129,25 +132,29 @@ function player.move(dt)
     player.rotation = player.physics.body:getAngle()
 end
 
-function player.begin_contact(a, b, contact)
-    local player_hitbox = player.physics.fixture
-    if a == player_hitbox then
-        local nx, ny = contact:getNormal()
-        if ny > 0 then
-            player.vy = 0
-            player.on_ground = true
+function player.check_ground()
+    local mine = player.physics.fixture
+
+    for _, c in ipairs(player.physics.body:getContacts()) do
+        if c:isTouching() then
+            local a, b = c:getFixtures()
+            local nx, ny = c:getNormal()
+            if a ~= mine then ny = -ny
+            end
+
+            if ny > 0.5 then
+                player.on_ground = true
+            else
+                player.on_ground = false
+            end
         end
     end
 end
 
+function player.begin_contact(a, b, contact)
+end
+
 function player.end_contact(a, b, contact)
-    local player_hitbox = player.physics.fixture
-    if a == player_hitbox then
-        local nx, ny = contact:getNormal()
-        if ny > 0 then
-            player.on_ground = false
-        end
-    end
 end
 
 return player
