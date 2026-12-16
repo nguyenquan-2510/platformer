@@ -48,7 +48,7 @@ function player.load(world)
     -- Physics declaration
     player.physics = {}
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, -12, 12, 12, 12)
+    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, 12, 12, -12, 12)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 
     -- Physical body properties
@@ -62,6 +62,8 @@ function player.load(world)
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
     player.last_yVelocity = 0
+
+    player.animation.timer = 0
 end
 
 function player.update(dt)
@@ -94,7 +96,6 @@ function player.keypressed(key)
 end
 
 -- Methods
-local time = 0
 player.animate = function(dt)
     -- Set animation state
     local state = player.vx ~= 0 and "run" or "idle"
@@ -102,11 +103,11 @@ player.animate = function(dt)
         player.current_state = state
         player.animation.frame_id = 1
         player.animation.current = player.animation[state].frames[1]
-        time = 0
+        player.animation.timer = 0
     end
-    time = time + dt
-    if time >= player.animation.interval then
-        time = time - player.animation.interval
+    player.animation.timer = player.animation.timer + dt
+    if player.animation.timer >= player.animation.interval then
+        player.animation.timer = player.animation.timer - player.animation.interval
         player.animation.frame_id = player.animation.frame_id + 1
         if player.animation.frame_id > player.animation[player.current_state].total then
             player.animation.frame_id = 1
@@ -190,6 +191,9 @@ function player.spawn()
     player.y = 50
 
     player.vx, player.vy = 0, 0
+
+    player.physics.body:setPosition(player.x, player.y)
+    player.physics.body:setLinearVelocity(player.vx, player.vy)
 
     player.current_state = "idle"
 
