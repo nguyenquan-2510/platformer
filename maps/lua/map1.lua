@@ -10,7 +10,7 @@ return {
   tilewidth = 18,
   tileheight = 18,
   nextlayerid = 4,
-  nextobjectid = 10,
+  nextobjectid = 14,
   properties = {},
   tilesets = {
     {
@@ -121,10 +121,12 @@ return {
       offsety = 0,
       parallaxx = 1,
       parallaxy = 1,
-      properties = {},
+      properties = {
+        ["collidable"] = true
+      },
       objects = {
         {
-          id = 2,
+          id = 10,
           name = "",
           type = "",
           shape = "rectangle",
@@ -135,12 +137,10 @@ return {
           rotation = 0,
           opacity = 1,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 6,
+          id = 11,
           name = "",
           type = "",
           shape = "rectangle",
@@ -151,28 +151,10 @@ return {
           rotation = 0,
           opacity = 1,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
         },
         {
-          id = 7,
-          name = "",
-          type = "",
-          shape = "rectangle",
-          x = 306,
-          y = 108,
-          width = 36,
-          height = 36,
-          rotation = 0,
-          opacity = 1,
-          visible = true,
-          properties = {
-            ["collidable"] = true
-          }
-        },
-        {
-          id = 9,
+          id = 12,
           name = "",
           type = "",
           shape = "rectangle",
@@ -183,9 +165,21 @@ return {
           rotation = 0,
           opacity = 1,
           visible = true,
-          properties = {
-            ["collidable"] = true
-          }
+          properties = {}
+        },
+        {
+          id = 13,
+          name = "",
+          type = "",
+          shape = "rectangle",
+          x = 306,
+          y = 108,
+          width = 36,
+          height = 36,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
         }
       }
     }
