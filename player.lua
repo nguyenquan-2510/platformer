@@ -89,9 +89,15 @@ function player.draw()
     player.draw_player_hitbox()
 end
 
+-- Note that the Z key is used to toggle debug mode
 function player.keypressed(key)
     if key == "up" or key == "w" then
         player.jump()
+    end
+
+    -- Check spawn function
+    if key == "x" then
+        player.spawn()
     end
 end
 
