@@ -1,3 +1,4 @@
+local game = require("game")
 -- The player
 local player = {}
 
@@ -32,7 +33,7 @@ function player.load(world)
     end
 
     ---@type "run" | "idle"
-    player.current_state = "run"
+    player.current_state = "idle"
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
 
@@ -56,8 +57,9 @@ function player.load(world)
     player.physics.body:setFixedRotation(true)
 
     -- Useful properties
+    player.set_multiple_jump = 3
     player.on_ground = false
-    player.maximum_jumps = 3
+    player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
     player.last_yVelocity = 0
 end
@@ -82,9 +84,7 @@ function player.draw()
     )
 
     -- Player hitbox
-    love.graphics.setColor(1, 0, 0, 1)
-    love.graphics.polygon("line", player.physics.body:getWorldPoints(player.physics.shape:getPoints()))
-    love.graphics.setColor(1, 1, 1, 1)
+    player.draw_player_hitbox()
 end
 
 function player.keypressed(key)
@@ -181,6 +181,29 @@ player.jump = function()
     if player.jumps_left > 0 then
         player.vy = -player.jump_amount
         player.jumps_left = player.jumps_left - 1
+    end
+end
+
+-- Reset the variables
+function player.spawn()
+    player.x = 100
+    player.y = 50
+
+    player.vx, player.vy = 0, 0
+
+    player.current_state = "idle"
+
+    player.on_ground = false
+    player.maximum_jumps = player.set_multiple_jump
+    player.jumps_left = 0
+    player.last_yVelocity = 0
+end
+
+function player.draw_player_hitbox()
+    if game.debug_mode then
+        love.graphics.setColor(1, 0, 0, 1)
+        love.graphics.polygon("line", player.physics.body:getWorldPoints(player.physics.shape:getPoints()))
+        love.graphics.setColor(1, 1, 1, 1)
     end
 end
 

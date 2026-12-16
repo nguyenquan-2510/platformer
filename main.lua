@@ -8,7 +8,7 @@ love.graphics.setDefaultFilter("nearest", "nearest")
 love.window.setMode(1280, 720, { fullscreen = false, resizable = true })
 
 local game = require("game")
-local player = require("mob.player")
+local player = require("player")
 
 function love.load()
     -- World initialization
@@ -31,12 +31,18 @@ end
 function love.draw()
     game.begin_drawing()
     -- Draw all the suff here !
-    game.level:draw()
+    game.map_draw()
     player.draw()
+
+    love.graphics.setColor(0, 1, 1, 1)
+    love.graphics.rectangle("fill", 306, 72, 36, 36)
+    love.graphics.setColor(1, 1, 1, 1)
+
     game.end_drawing()
 end
 
 function love.keypressed(key)
+    game.keypressed(key)
     player.keypressed(key)
 end
 

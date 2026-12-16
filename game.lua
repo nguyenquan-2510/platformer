@@ -1,12 +1,14 @@
 -- Levels and game management
 
 local map = require("map")
-local player = require("mob.player")
 local game = {}
 
 game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
+
+---@type number
 game.current_map = 1
+game.debug_mode = false
 
 ---@param world love.World
 function game.spawn(world)
@@ -22,6 +24,19 @@ function game.update(dt)
     game.level:update(dt)
 end
 
+function game.next_level(world)
+    game.current_map = game.current_map + 1
+    game.spawn(world)
+end
+
+function game.map_draw()
+    game.level:draw()
+
+    if game.debug_mode then
+        game.level:draw_map_collision()
+    end
+end
+
 -- Select the canva to draw everything put between begin_drawing() and end_drawing()
 function game.begin_drawing()
     -- Background color
@@ -30,7 +45,7 @@ function game.begin_drawing()
     -- Everything should be drawn onto the canva
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
-    love.graphics.clear(1, 1, 1, 1)
+    love.graphics.clear(1, 0, 1, 1)
 end
 
 -- Draw everything to the main screen
@@ -41,6 +56,12 @@ function game.end_drawing()
     local offset_x = (screen_width - game.virtual_width * game.scale) / 2
     local offset_y = (screen_height - game.virtual_height * game.scale) / 2
     love.graphics.draw(game.canva, 0 + offset_x, 0 + offset_y, 0, game.scale, game.scale)
+end
+
+function game.keypressed(key)
+    if key == "z" then
+        game.debug_mode = not game.debug_mode
+    end
 end
 
 return game
