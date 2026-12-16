@@ -5,12 +5,11 @@
 
 -- Game configs
 love.graphics.setDefaultFilter("nearest", "nearest")
-love.window.setMode(1280, 720, {fullscreen=false, resizable=true})
+love.window.setMode(1280, 720, { fullscreen = false, resizable = true })
 
-local game = require "game"
-local player = require "mob.player"
-local map = require "map"
-
+local game = require("game")
+local player = require("mob.player")
+local map = require("map")
 
 function love.load()
     -- World initialization
@@ -48,5 +47,4 @@ function end_contact(a, b, contact)
     player.end_contact(a, b, contact)
 end
 
-function pre_solve(a, b, contact)
-end
+function pre_solve(a, b, contact) end

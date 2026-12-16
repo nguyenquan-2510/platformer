@@ -14,14 +14,12 @@ function player.load(world)
     player.scale_x = 1
     player.scale_y = 1
 
-
-
     -- Create animation frames
     player.animation = {}
     player.animation.idle = { frames = {}, total = 1 }
     player.animation.run = { frames = {}, total = 2 }
     player.animation.interval = 0.2
-    player.animation.list = {"idle", "run"}
+    player.animation.list = { "idle", "run" }
     for id, state in ipairs(player.animation.list) do
         local counter = 0
         local cut_x = counter * player.width
@@ -38,8 +36,6 @@ function player.load(world)
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
 
-
-
     -- Movement stuff
     player.vx, player.vy = 0, 0
     player.max_speed = 150 -- For vx, vy limit
@@ -48,25 +44,16 @@ function player.load(world)
     player.friction = 1200
     player.jump_amount = 420
 
-
-
     -- Physics declaration
     player.physics = {}
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(
-    -12, -12,
-     12, -12,
-    -12, 12,
-    12, 12
-)
+    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, -12, 12, 12, 12)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 
     -- Physical body properties
     player.physics.fixture:setFriction(0)
     player.physics.body:setGravityScale(0)
     player.physics.body:setFixedRotation(true)
-
-
 
     -- Useful properties
     player.on_ground = false
@@ -80,8 +67,18 @@ function player.update(dt)
 end
 
 function player.draw()
-    local ox, oy = player.width/2, player.height/2
-    love.graphics.draw(img, player.animation.current, player.x, player.y, player.rotation, player.scale_x, player.scale_y, ox, oy)
+    local ox, oy = player.width / 2, player.height / 2
+    love.graphics.draw(
+        img,
+        player.animation.current,
+        player.x,
+        player.y,
+        player.rotation,
+        player.scale_x,
+        player.scale_y,
+        ox,
+        oy
+    )
 
     -- Player hitbox
     love.graphics.setColor(1, 0, 0, 1)
@@ -97,7 +94,7 @@ end
 
 -- Methods
 local time = 0
-player.animate = function (dt)
+player.animate = function(dt)
     -- Set animation state
     local state = player.vx ~= 0 and "run" or "idle"
     if state ~= player.current_state then
@@ -109,7 +106,7 @@ player.animate = function (dt)
     time = time + dt
     if time >= player.animation.interval then
         time = time - player.animation.interval
-        player.animation.frame_id = player.animation.frame_id +1
+        player.animation.frame_id = player.animation.frame_id + 1
         if player.animation.frame_id > player.animation[player.current_state].total then
             player.animation.frame_id = 1
         end
@@ -159,7 +156,8 @@ function player.check_ground()
         if c:isTouching() then
             local a, b = c:getFixtures()
             local nx, ny = c:getNormal()
-            if a ~= mine then ny = -ny
+            if a ~= mine then
+                ny = -ny
             end
 
             if ny > 0.5 then
@@ -171,17 +169,15 @@ function player.check_ground()
     return false
 end
 
-player.jump = function ()
-    if player.jumps_left >0 then
+player.jump = function()
+    if player.jumps_left > 0 then
         player.vy = -player.jump_amount
         player.jumps_left = player.jumps_left - 1
     end
 end
 
-function player.begin_contact(a, b, contact)
-end
+function player.begin_contact(a, b, contact) end
 
-function player.end_contact(a, b, contact)
-end
+function player.end_contact(a, b, contact) end
 
 return player
