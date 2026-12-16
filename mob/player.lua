@@ -59,6 +59,7 @@ function player.load(world)
     player.on_ground = false
     player.maximum_jumps = 3
     player.jumps_left = 0
+    player.last_yVelocity = 0
 end
 
 function player.update(dt)
@@ -136,6 +137,11 @@ function player.move(dt)
         player.jumps_left = player.maximum_jumps
     end
 
+    local _, box2d_yVelocity = player.physics.body:getLinearVelocity()
+    if player.vy == player.last_yVelocity and player.vy < 0 and box2d_yVelocity > player.vy + 1 then
+        player.vy = box2d_yVelocity
+    end
+
     if not player.on_ground then
         player.vy = player.vy + player.gravity * dt
     elseif player.vy > 0 then
@@ -143,6 +149,7 @@ function player.move(dt)
     end
 
     player.physics.body:setLinearVelocity(player.vx, player.vy)
+    player.last_yVelocity = player.vy
 
     -- Sync physics
     player.x, player.y = player.physics.body:getPosition()
@@ -168,6 +175,8 @@ function player.check_ground()
 
     return false
 end
+
+function player.check_ceil() end
 
 player.jump = function()
     if player.jumps_left > 0 then
