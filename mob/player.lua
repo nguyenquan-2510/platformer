@@ -137,6 +137,7 @@ function player.move(dt)
         player.jumps_left = player.maximum_jumps
     end
 
+    -- Check ceiling ground
     local _, box2d_yVelocity = player.physics.body:getLinearVelocity()
     if player.vy == player.last_yVelocity and player.vy < 0 and box2d_yVelocity > player.vy + 1 then
         player.vy = box2d_yVelocity
@@ -175,8 +176,6 @@ function player.check_ground()
 
     return false
 end
-
-function player.check_ceil() end
 
 player.jump = function()
     if player.jumps_left > 0 then

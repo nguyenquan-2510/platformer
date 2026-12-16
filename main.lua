@@ -9,7 +9,6 @@ love.window.setMode(1280, 720, { fullscreen = false, resizable = true })
 
 local game = require("game")
 local player = require("mob.player")
-local map = require("map")
 
 function love.load()
     -- World initialization
@@ -17,20 +16,22 @@ function love.load()
     WORLD:setCallbacks(begin_contact, end_contact, pre_solve)
 
     game.init_canva()
+
+    game.spawn(WORLD)
     player.load(WORLD)
-    MAP1 = map.new("maps/lua/map1.lua", WORLD)
 end
 
 function love.update(dt)
     WORLD:update(dt)
-    MAP1:update(dt)
+
+    game.update(dt)
     player.update(dt)
 end
 
 function love.draw()
     game.begin_drawing()
     -- Draw all the suff here !
-    MAP1:draw()
+    game.level:draw()
     player.draw()
     game.end_drawing()
 end

@@ -1,13 +1,28 @@
+-- Levels and game management
+
+local map = require("map")
+local player = require("mob.player")
 local game = {}
 
 game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
+game.current_map = 1
+
+---@param world love.World
+function game.spawn(world)
+    game.level = map.new("maps/lua/map" .. game.current_map .. ".lua", world)
+end
 
 -- Create the game canva
 function game.init_canva()
-    game.canva =  love.graphics.newCanvas(game.virtual_width, game.virtual_height)
+    game.canva = love.graphics.newCanvas(game.virtual_width, game.virtual_height)
 end
 
+function game.update(dt)
+    game.level:update(dt)
+end
+
+-- Select the canva to draw everything put between begin_drawing() and end_drawing()
 function game.begin_drawing()
     -- Background color
     love.graphics.clear(0, 1, 0, 1)
