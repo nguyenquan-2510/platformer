@@ -48,7 +48,12 @@ function player.load(world)
     -- Physics declaration
     player.physics = {}
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(-12, 12, 12, 12, 12, -12, -12, -12)
+    player.physics.shape = love.physics.newPolygonShape(
+    -12, -12,
+     12, -12,
+    -12, 12,
+    12, 12
+)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 
     -- Physical body properties
@@ -58,12 +63,12 @@ function player.load(world)
 
     -- Useful properties
     player.on_ground = false
+    player.can_double_jump = false
 end
 
 function player.update(dt)
     player.animate(dt)
     player.move(dt)
-    print("[DEBUG] [vy] [Player's Y velocity] [" .. player.vy .. "]")
 end
 
 function player.draw()
@@ -78,9 +83,10 @@ end
 
 function player.keypressed(key)
     if key == "up" or key == "w" then
-        if player.on_ground then
-            player.vy = -player.jump_amount
-        end
+        player.jump()
+    end
+    if (key == "up" or key == "w") and player.can_double_jump then
+        player.jump()
     end
 end
 
@@ -153,6 +159,16 @@ function player.check_ground()
     end
 
     return false
+end
+
+player.jump = function ()
+    if player.on_ground then
+        player.vy = -player.jump_amount
+        player.can_double_jump = true
+    elseif player.can_double_jump then
+        player.vy = -player.jump_amount
+        player.can_double_jump = false
+    end
 end
 
 function player.begin_contact(a, b, contact)
