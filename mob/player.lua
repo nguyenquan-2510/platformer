@@ -63,7 +63,8 @@ function player.load(world)
 
     -- Useful properties
     player.on_ground = false
-    player.can_double_jump = false
+    player.maximum_jumps = 3
+    player.jumps_left = player.maximum_jumps
 end
 
 function player.update(dt)
@@ -83,9 +84,6 @@ end
 
 function player.keypressed(key)
     if key == "up" or key == "w" then
-        player.jump()
-    end
-    if (key == "up" or key == "w") and player.can_double_jump then
         player.jump()
     end
 end
@@ -129,6 +127,11 @@ function player.move(dt)
     end
 
     player.on_ground = player.check_ground()
+
+    if player.on_ground and player.vy >= 0 then
+            player.jumps_left = player.maximum_jumps
+    end
+
     if not player.on_ground then
         player.vy = player.vy + player.gravity * dt
     elseif player.vy > 0 then
@@ -162,12 +165,9 @@ function player.check_ground()
 end
 
 player.jump = function ()
-    if player.on_ground then
+    if player.jumps_left >0 then
         player.vy = -player.jump_amount
-        player.can_double_jump = true
-    elseif player.can_double_jump then
-        player.vy = -player.jump_amount
-        player.can_double_jump = false
+        player.jumps_left = player.jumps_left - 1
     end
 end
 
