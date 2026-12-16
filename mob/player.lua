@@ -14,6 +14,8 @@ function player.load(world)
     player.scale_x = 1
     player.scale_y = 1
 
+
+
     -- Create animation frames
     player.animation = {}
     player.animation.idle = { frames = {}, total = 1 }
@@ -35,7 +37,8 @@ function player.load(world)
     player.current_state = "run"
     player.animation.frame_id = 1
     player.animation.current = player.animation[player.current_state].frames[player.animation.frame_id]
-    -- End animation stuff
+
+
 
     -- Movement stuff
     player.vx, player.vy = 0, 0
@@ -44,6 +47,8 @@ function player.load(world)
     player.gravity = 1600
     player.friction = 1200
     player.jump_amount = 420
+
+
 
     -- Physics declaration
     player.physics = {}
@@ -61,10 +66,12 @@ function player.load(world)
     player.physics.body:setGravityScale(0)
     player.physics.body:setFixedRotation(true)
 
+
+
     -- Useful properties
     player.on_ground = false
     player.maximum_jumps = 3
-    player.jumps_left = player.maximum_jumps
+    player.jumps_left = 0
 end
 
 function player.update(dt)
@@ -129,7 +136,7 @@ function player.move(dt)
     player.on_ground = player.check_ground()
 
     if player.on_ground and player.vy >= 0 then
-            player.jumps_left = player.maximum_jumps
+        player.jumps_left = player.maximum_jumps
     end
 
     if not player.on_ground then
