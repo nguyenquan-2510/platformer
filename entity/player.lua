@@ -162,11 +162,19 @@ function player.move(dt)
     -- Sync physics
     player.x, player.y = player.physics.body:getPosition()
     player.rotation = player.physics.body:getAngle()
+
+    player.check_falling()
+end
+
+function player.check_falling()
+    -- Check falling
+    if player.y > 2500 then
+        player.spawn()
+    end
 end
 
 function player.check_ground()
     local mine = player.physics.fixture
-
     for _, c in ipairs(player.physics.body:getContacts()) do
         if c:isTouching() then
             local a, b = c:getFixtures()
@@ -191,8 +199,8 @@ player.jump = function()
     end
 end
 
--- Reset the variables
 function player.spawn()
+    -- Reset the variables
     player.x = 100
     player.y = 50
 
@@ -207,6 +215,9 @@ function player.spawn()
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
     player.last_yVelocity = 0
+
+    -- IMPORTANT
+    player.physics.body:setAwake(true)
 end
 
 function player.draw_player_hitbox()

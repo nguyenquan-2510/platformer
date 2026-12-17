@@ -6,9 +6,11 @@
 -- Game configs
 love.graphics.setDefaultFilter("nearest", "nearest")
 love.window.setMode(1280, 720, { fullscreen = false, resizable = true })
+love.window.setTitle("[LOVE2D] Platformer v1.0")
 
 local game = require("game")
-local player = require("player")
+local player = require("entity.player")
+local Flag = require("entity.flag")
 
 function love.load()
     -- World initialization
@@ -19,6 +21,7 @@ function love.load()
 
     game.spawn(WORLD)
     player.load(WORLD)
+    game.spawn_entities(WORLD)
 end
 
 function love.update(dt)
@@ -30,13 +33,11 @@ end
 
 function love.draw()
     game.begin_drawing()
+
     -- Draw all the suff here !
     game.map_draw()
     player.draw()
-
-    love.graphics.setColor(0, 1, 1, 1)
-    love.graphics.rectangle("fill", 306, 72, 36, 36)
-    love.graphics.setColor(1, 1, 1, 1)
+    game.draw_entities()
 
     game.end_drawing()
 end
@@ -47,6 +48,7 @@ function love.keypressed(key)
 end
 
 function begin_contact(a, b, contact)
+    Flag.check_begin_contact(a, b, contact)
     player.begin_contact(a, b, contact)
 end
 

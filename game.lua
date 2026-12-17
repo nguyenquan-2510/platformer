@@ -1,6 +1,7 @@
 -- Levels and game management
 
 local map = require("map")
+local Flag = require("entity.flag")
 local game = {}
 
 game.virtual_width = 32 * 18
@@ -37,15 +38,29 @@ function game.map_draw()
     end
 end
 
+function game.spawn_entities(world)
+    local spawn_layer = game.level.sti.layers.obj
+
+    for i, entity in ipairs(spawn_layer.objects) do
+        if entity.type == "flag" then
+            Flag.new(entity.x, entity.y, entity.width, entity.height, world)
+        end
+    end
+end
+
+function game.draw_entities()
+    Flag.draw_all_flags()
+end
+
 -- Select the canva to draw everything put between begin_drawing() and end_drawing()
 function game.begin_drawing()
     -- Background color
-    love.graphics.clear(0, 1, 0, 1)
+    love.graphics.clear(0.75, 0.75, 0.75, 1)
 
     -- Everything should be drawn onto the canva
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
-    love.graphics.clear(1, 0, 1, 1)
+    love.graphics.clear(0.25, 0.75, 1, 1)
 end
 
 -- Draw everything to the main screen
