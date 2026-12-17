@@ -213,7 +213,7 @@ return {
       objects = {
         {
           id = 16,
-          name = "",
+          name = "flag",
           type = "flag",
           shape = "rectangle",
           x = 324,
