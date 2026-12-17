@@ -32,20 +32,20 @@ function love.update(dt)
     game.update(dt)
     player.update(dt)
 
-    -- camera.set_position(player.x, player.y)
+    camera.set_position(player.x, player.y)
 end
 
 function love.draw()
     game.begin_drawing()
 
-    -- camera.apply()
+    camera.apply()
 
     -- Draw all the suff here !
-    game.map_draw()
+    game.map_draw(camera.translateX, camera.translateY)
     game.draw_entities()
     player.draw()
 
-    -- camera.cancel()
+    camera.cancel()
 
     game.end_drawing()
 end

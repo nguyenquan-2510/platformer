@@ -8,7 +8,7 @@ game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
 
 ---@type number
-game.current_map = 1
+game.current_map = 2
 game.debug_mode = false
 
 ---@param world love.World
@@ -30,8 +30,8 @@ function game.next_level(world)
     game.spawn(world)
 end
 
-function game.map_draw()
-    game.level:draw()
+function game.map_draw(tx, ty)
+    game.level:draw(tx, ty)
 
     if game.debug_mode then
         game.level:draw_map_collision()

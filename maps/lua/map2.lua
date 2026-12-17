@@ -9,7 +9,7 @@ return {
   height = 18,
   tilewidth = 18,
   tileheight = 18,
-  nextlayerid = 3,
+  nextlayerid = 4,
   nextobjectid = 8,
   properties = {},
   tilesets = {
@@ -224,6 +224,21 @@ return {
           properties = {}
         }
       }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 3,
+      name = "obj",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {}
     }
   }
 }

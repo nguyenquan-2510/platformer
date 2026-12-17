@@ -4,7 +4,7 @@ Map.__index = Map
 
 function Map.new(map_file, world)
     local self = setmetatable({}, Map)
-    self.sti = STI(map_file or "maps/lua/map1.lua", { "box2d" })
+    self.sti = STI(map_file, { "box2d" })
 
     -- Some essential settings
     local collision_layer = self.sti.layers.solid
@@ -21,8 +21,8 @@ function Map:update(dt)
     self.sti:update(dt)
 end
 
-function Map:draw()
-    self.sti:draw()
+function Map:draw(tx, ty)
+    self.sti:draw(tx, ty)
 end
 
 function Map:draw_map_collision()
