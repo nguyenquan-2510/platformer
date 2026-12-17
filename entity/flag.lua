@@ -1,4 +1,3 @@
-local player = require("entity.player")
 local Flag = {}
 Flag.__index = Flag
 
@@ -20,9 +19,12 @@ function Flag.new(x, y, width, height, world)
 end
 
 function Flag:draw()
-    love.graphics.setColor(0, 1, 0, 1)
-    love.graphics.polygon("line", self.physics.body:getWorldPoints(self.physics.shape:getPoints()))
-    love.graphics.setColor(1, 1, 1, 1)
+    local game = require("game")
+    if game.debug_mode then
+        love.graphics.setColor(0, 1, 0, 1)
+        love.graphics.polygon("line", self.physics.body:getWorldPoints(self.physics.shape:getPoints()))
+        love.graphics.setColor(1, 1, 1, 1)
+    end
 end
 
 function Flag.draw_all_flags()
@@ -31,13 +33,14 @@ function Flag.draw_all_flags()
     end
 end
 
-function Flag.check_begin_contact(a, b, contact)
+function Flag.all_begin_contact(a, b, contact)
     for _, selected in ipairs(flags_spawned) do
         selected:begin_contact(a, b, contact)
     end
 end
 
 function Flag:begin_contact(a, b, contact)
+    local player = require("entity.player")
     local touched = false
     if a == self.physics.fixture and b == player.physics.fixture then
         touched = true
@@ -46,7 +49,7 @@ function Flag:begin_contact(a, b, contact)
     end
 
     if touched then
-        player.spawn()
+        player.toggle_spawn = true
     end
 end
 

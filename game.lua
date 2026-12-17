@@ -41,7 +41,7 @@ end
 function game.spawn_entities(world)
     local spawn_layer = game.level.sti.layers.obj
 
-    for i, entity in ipairs(spawn_layer.objects) do
+    for _, entity in ipairs(spawn_layer.objects) do
         if entity.type == "flag" then
             Flag.new(entity.x, entity.y, entity.width, entity.height, world)
         end

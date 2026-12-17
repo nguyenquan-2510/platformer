@@ -14,6 +14,7 @@ function player.load(world)
     player.rotation = 0
     player.scale_x = 1
     player.scale_y = 1
+    player.toggle_spawn = false
 
     -- Create animation frames
     player.animation = {}
@@ -69,6 +70,12 @@ end
 function player.update(dt)
     player.animate(dt)
     player.move(dt)
+
+    player.check_falling()
+
+    if player.toggle_spawn then
+        player.spawn()
+    end
 end
 
 function player.draw()
@@ -97,7 +104,7 @@ function player.keypressed(key)
 
     -- Check spawn function
     if key == "x" then
-        player.spawn()
+        player.toggle_spawn = true
     end
 end
 
@@ -162,14 +169,12 @@ function player.move(dt)
     -- Sync physics
     player.x, player.y = player.physics.body:getPosition()
     player.rotation = player.physics.body:getAngle()
-
-    player.check_falling()
 end
 
 function player.check_falling()
     -- Check falling
     if player.y > 2500 then
-        player.spawn()
+        player.toggle_spawn = true
     end
 end
 
@@ -215,6 +220,8 @@ function player.spawn()
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
     player.last_yVelocity = 0
+
+    player.toggle_spawn = false
 
     -- IMPORTANT
     player.physics.body:setAwake(true)

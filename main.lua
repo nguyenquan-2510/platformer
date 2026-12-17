@@ -7,10 +7,14 @@
 love.graphics.setDefaultFilter("nearest", "nearest")
 love.window.setMode(1280, 720, { fullscreen = false, resizable = true })
 love.window.setTitle("[LOVE2D] Platformer v1.0")
+local game_icon = love.image.newImageData("assets/icon.png")
+love.window.setIcon(game_icon)
+--------
 
 local game = require("game")
 local player = require("entity.player")
 local Flag = require("entity.flag")
+local camera = require("camera")
 
 function love.load()
     -- World initialization
@@ -26,18 +30,23 @@ end
 
 function love.update(dt)
     WORLD:update(dt)
-
     game.update(dt)
     player.update(dt)
+
+    -- camera.set_position(player.x, player.y)
 end
 
 function love.draw()
     game.begin_drawing()
 
+    -- camera.apply()
+
     -- Draw all the suff here !
     game.map_draw()
-    player.draw()
     game.draw_entities()
+    player.draw()
+
+    -- camera.cancel()
 
     game.end_drawing()
 end
@@ -48,7 +57,7 @@ function love.keypressed(key)
 end
 
 function begin_contact(a, b, contact)
-    Flag.check_begin_contact(a, b, contact)
+    Flag.all_begin_contact(a, b, contact)
     player.begin_contact(a, b, contact)
 end
 
