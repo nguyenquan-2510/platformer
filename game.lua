@@ -52,6 +52,10 @@ function game.draw_entities()
     Flag.draw_all_flags()
 end
 
+function game.begin_contact(a, b, contact)
+    Flag.all_begin_contact(a, b, contact)
+end
+
 -- Select the canva to draw everything put between begin_drawing() and end_drawing()
 function game.begin_drawing()
     -- Background color

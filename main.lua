@@ -13,7 +13,6 @@ love.window.setIcon(game_icon)
 
 local game = require("game")
 local player = require("entity.player")
-local Flag = require("entity.flag")
 local camera = require("camera")
 
 function love.load()
@@ -57,7 +56,7 @@ function love.keypressed(key)
 end
 
 function begin_contact(a, b, contact)
-    Flag.all_begin_contact(a, b, contact)
+    game.begin_contact(a, b, contact)
     player.begin_contact(a, b, contact)
 end
 
