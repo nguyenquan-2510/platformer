@@ -7,19 +7,19 @@ function camera.set_position(x, y)
 
     local m_width, m_height = m.width * m.tilewidth, m.height * m.tileheight
 
-    camera.x = x -- game.virtual_width / 2
-    camera.y = y -- game.virtual_height / 2
+    camera.x = x - game.virtual_width / 2
+    camera.y = y - game.virtual_height / 2
 
     -- Clamping v1 (the actual camera position is the top left corner coordinates)
-    -- camera.x = math.max(0, math.min(camera.x, m_width - game.virtual_width))
-    -- camera.y = math.max(0, math.min(camera.y, m_height - game.virtual_height))
+    camera.x = math.max(0, math.min(camera.x, m_width - game.virtual_width))
+    camera.y = math.max(0, math.min(camera.y, m_height - game.virtual_height))
 
     -- Clamping ver2
-    camera.x = math.max(game.virtual_width / 2, math.min(game.virtual_width / 2, m_width - game.virtual_width / 2))
-    camera.y = math.max(game.virtual_height / 2, math.min(game.virtual_height / 2, m_height - game.virtual_height / 2))
+    -- camera.x = math.max(game.virtual_width / 2, math.min(game.virtual_width / 2, m_width - game.virtual_width / 2))
+    -- camera.y = math.max(game.virtual_height / 2, math.min(game.virtual_height / 2, m_height - game.virtual_height / 2))
 
-    camera.translateX = -camera.x + game.virtual_width / 2
-    camera.translateY = -camera.y + game.virtual_height / 2
+    camera.translateX = -camera.x -- + game.virtual_width / 2
+    camera.translateY = -camera.y -- + game.virtual_height / 2
 end
 
 function camera.apply()
