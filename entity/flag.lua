@@ -23,7 +23,7 @@ function Flag.new(x, y, width, height, world)
     table.insert(flags_spawned, this)
 end
 
-function Flag.reset_all_flags()
+function Flag.reset()
     Flag.touched = false
 end
 
