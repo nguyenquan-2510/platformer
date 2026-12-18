@@ -24,13 +24,13 @@ function camera.set_position(x, y)
     camera.x = math.max(game.virtual_width / 2, math.min(camera.x, m_width - game.virtual_width / 2))
     camera.y = math.max(game.virtual_height / 2, math.min(camera.y, m_height - game.virtual_height / 2))
 
-    camera.translateX = (-camera.x + game.virtual_width / 2)
-    camera.translateY = (-camera.y + game.virtual_height / 2)
+    camera.translate_x = (-camera.x + game.virtual_width / 2)
+    camera.translate_y = (-camera.y + game.virtual_height / 2)
 end
 
 function camera.apply()
     love.graphics.push()
-    love.graphics.translate(camera.translateX, camera.translateY)
+    love.graphics.translate(camera.translate_x, camera.translate_y)
 end
 
 function camera.cancel()

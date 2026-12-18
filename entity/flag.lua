@@ -23,14 +23,8 @@ function Flag.new(x, y, width, height, world)
     table.insert(flags_spawned, this)
 end
 
-function Flag:reset()
-    Flag.touched = false
-end
-
 function Flag.reset_all_flags()
-    for _, select in ipairs(flags_spawned) do
-        select:reset()
-    end
+    Flag.touched = false
 end
 
 function Flag:draw()
@@ -64,7 +58,10 @@ function Flag:begin_contact(a, b, contact)
     elseif b == self.physics.fixture and a == player.physics.fixture then
         touched = true
     end
-    Flag.touched = touched
+
+    if touched then
+        Flag.touched = true
+    end
 end
 
 return Flag

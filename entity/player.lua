@@ -75,7 +75,7 @@ function player.load(world, x, y)
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
 
-    player.last_yVelocity = 0
+    player.last_vy = 0
 end
 
 function player.update(dt)
@@ -164,7 +164,7 @@ function player.move(dt)
 
     -- Check ceiling ground
     local _, box2d_yVelocity = player.physics.body:getLinearVelocity()
-    if player.vy == player.last_yVelocity and player.vy < 0 and box2d_yVelocity > player.vy + 1 then
+    if player.vy == player.last_vy and player.vy < 0 and box2d_yVelocity > player.vy + 1 then
         player.vy = box2d_yVelocity
     end
 
@@ -175,7 +175,7 @@ function player.move(dt)
     end
 
     player.physics.body:setLinearVelocity(player.vx, player.vy)
-    player.last_yVelocity = player.vy
+    player.last_vy = player.vy
 
     -- Sync physics
     player.x, player.y = player.physics.body:getPosition()
@@ -232,7 +232,7 @@ function player.spawn()
     player.on_ground = false
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
-    player.last_yVelocity = 0
+    player.last_vy = 0
 
     player.toggle_spawn = false
 

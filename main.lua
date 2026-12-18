@@ -32,7 +32,7 @@ function love.draw()
     camera.apply()
 
     -- Draw all the suff here !
-    game.map_draw(camera.translateX, camera.translateY)
+    game.map_draw(camera.translate_x, camera.translate_y)
     game.draw_entities()
 
     camera.cancel()

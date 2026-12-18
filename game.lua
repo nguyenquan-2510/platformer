@@ -22,7 +22,7 @@ function game.load_level()
     end
 
     Flag.clear()
-    Flag.touched = false
+    Flag.reset_all_flags()
 
     game.world = love.physics.newWorld(0, 2500, true)
     game.world:setCallbacks(game.begin_contact, game.end_contact)
