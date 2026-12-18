@@ -54,7 +54,7 @@ end
 
 function game.next_level()
     game.current_map = game.current_map + 1
-    game.spawn()
+    game.load_level()
 end
 
 function game.map_draw(tx, ty)
