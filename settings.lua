@@ -1,4 +1,4 @@
 return {
     debug_mode = false,
-    current_map = 2,
+    start_map = 2,
 }

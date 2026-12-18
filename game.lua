@@ -10,7 +10,7 @@ game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
 
 ---@type number
-game.current_map = settings.current_map or 1
+game.current_map = settings.start_map or 1
 
 ---@param world love.World
 function game.spawn(world)
@@ -44,13 +44,28 @@ function game.spawn_entities(world)
     local spawn_layer = game.level.sti.layers.obj
     local player_spawned = false
 
-    for _, entity in ipairs(spawn_layer.objects) do
-        if entity.type == "flag" then
-            Flag.new(entity.x, entity.y, entity.width, entity.height, world)
-        end
-        if entity.type == "player" then
-            player.load(world, entity.x, entity.y)
-            player_spawned = true
+    if not spawn_layer then
+        love.window.showMessageBox(
+            string.format(
+                [[
+WARNING: Your current map: map%d.lua does not have an object layer.
+This might prevent the game from creating objects and entities: the flag, player, .. etc
+How to fix: add an object layer named "obj", then add a point with type "player" ad the basic requirement
+---
+Kagari]],
+                game.current_map
+            ),
+            "WARNING"
+        )
+    else
+        for _, entity in ipairs(spawn_layer.objects) do
+            if entity.type == "flag" then
+                Flag.new(entity.x, entity.y, entity.width, entity.height, world)
+            end
+            if entity.type == "player" then
+                player.load(world, entity.x, entity.y)
+                player_spawned = true
+            end
         end
     end
 

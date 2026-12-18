@@ -1,4 +1,6 @@
 local settings = require("settings")
+local player = require("entity.player")
+
 local Flag = {}
 Flag.__index = Flag
 
@@ -40,7 +42,6 @@ function Flag.all_begin_contact(a, b, contact)
 end
 
 function Flag:begin_contact(a, b, contact)
-    local player = require("entity.player")
     local touched = false
     if a == self.physics.fixture and b == player.physics.fixture then
         touched = true
