@@ -10,8 +10,11 @@ function player.load(world, x, y)
     player.spawn_X, player.spawn_Y = x, y
     player.x = player.spawn_X
     player.y = player.spawn_Y
+
+    -- Animation size, the hitbox size is stored in the player.physics.hitbox table
     player.width = 24
     player.height = 24
+
     player.rotation = 0
     player.scale_x = 1
     player.scale_y = 1
@@ -19,9 +22,13 @@ function player.load(world, x, y)
 
     -- Create animation frames
     player.animation = {}
+
+    player.animation.timer = 0
+    player.animation.interval = 0.2
+
     player.animation.idle = { frames = {}, total = 1 }
     player.animation.run = { frames = {}, total = 2 }
-    player.animation.interval = 0.2
+
     player.animation.list = { "idle", "run" }
     for id, state in ipairs(player.animation.list) do
         local counter = 0
@@ -49,8 +56,11 @@ function player.load(world, x, y)
 
     -- Physics declaration
     player.physics = {}
+
+    player.physics.hitbox = { width = settings.player.hitbox.width or 24, height = settings.player.hitbox.height or 24 }
+
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
-    player.physics.shape = love.physics.newPolygonShape(-12, -12, 12, -12, 12, 12, -12, 12)
+    player.physics.shape = love.physics.newRectangleShape(player.physics.hitbox.width, player.physics.hitbox.height)
     player.physics.fixture = love.physics.newFixture(player.physics.body, player.physics.shape)
 
     -- Physical body properties
@@ -59,13 +69,13 @@ function player.load(world, x, y)
     player.physics.body:setFixedRotation(true)
 
     -- Useful properties
-    player.set_multiple_jump = 3
     player.on_ground = false
+
+    player.set_multiple_jump = settings.player.multiple_jump or 3
     player.maximum_jumps = player.set_multiple_jump
     player.jumps_left = 0
-    player.last_yVelocity = 0
 
-    player.animation.timer = 0
+    player.last_yVelocity = 0
 end
 
 function player.update(dt)

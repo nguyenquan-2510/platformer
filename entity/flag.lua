@@ -4,6 +4,8 @@ local player = require("entity.player")
 local Flag = {}
 Flag.__index = Flag
 
+Flag.touched = false
+
 local flags_spawned = {}
 
 function Flag.new(x, y, width, height, world)
@@ -19,6 +21,16 @@ function Flag.new(x, y, width, height, world)
     this.physics.fixture:setSensor(true)
 
     table.insert(flags_spawned, this)
+end
+
+function Flag:reset()
+    Flag.touched = false
+end
+
+function Flag.reset_all_flags()
+    for _, select in ipairs(flags_spawned) do
+        select:reset()
+    end
 end
 
 function Flag:draw()
@@ -48,10 +60,7 @@ function Flag:begin_contact(a, b, contact)
     elseif b == self.physics.fixture and a == player.physics.fixture then
         touched = true
     end
-
-    if touched then
-        player.toggle_spawn = true
-    end
+    Flag.touched = touched
 end
 
 return Flag

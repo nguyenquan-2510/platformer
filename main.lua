@@ -27,7 +27,7 @@ end
 
 function love.update(dt)
     WORLD:update(dt)
-    game.update(dt)
+    game.update(dt, WORLD)
 
     camera.update()
 end

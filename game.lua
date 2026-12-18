@@ -1,9 +1,13 @@
 -- Levels and game management
 
 local map = require("map")
+
+-- Entities and objects
 local Flag = require("entity.flag")
 local player = require("entity.player")
+
 local settings = require("settings")
+
 local game = {}
 
 game.virtual_width = 32 * 18
@@ -12,6 +16,9 @@ game.virtual_height = 18 * 18
 ---@type number
 game.current_map = settings.start_map or 1
 
+game.toggle_next_level = false
+
+-- Initialize the tile map
 ---@param world love.World
 function game.spawn(world)
     game.level = map.new("maps/lua/map" .. game.current_map .. ".lua", world)
@@ -22,14 +29,22 @@ function game.init_canva()
     game.canva = love.graphics.newCanvas(game.virtual_width, game.virtual_height)
 end
 
-function game.update(dt)
+function game.update(dt, world)
     game.level:update(dt)
     player.update(dt)
+
+    if Flag.touched then
+        game.toggle_next_level = true
+        game.next_level(world)
+    end
 end
 
 function game.next_level(world)
-    game.current_map = game.current_map + 1
-    game.spawn(world)
+    if game.toggle_next_level then
+        game.current_map = game.current_map + 1
+        game.spawn(world)
+        game.toggle_next_level = false
+    end
 end
 
 function game.map_draw(tx, ty)
@@ -40,50 +55,39 @@ function game.map_draw(tx, ty)
     end
 end
 
+-- Spawn objects and entities ( include the player )
 function game.spawn_entities(world)
     local spawn_layer = game.level.sti.layers.obj
     local player_spawned = false
 
-    if not spawn_layer then
-        love.window.showMessageBox(
-            string.format(
-                [[
-WARNING: Your current map: map%d.lua does not have an object layer.
-This might prevent the game from creating objects and entities: the flag, player, .. etc
-How to fix: add an object layer named "obj", then add a point with type "player" ad the basic requirement
----
-Kagari]],
-                game.current_map
-            ),
-            "WARNING"
-        )
-    else
-        for _, entity in ipairs(spawn_layer.objects) do
-            if entity.type == "flag" then
-                Flag.new(entity.x, entity.y, entity.width, entity.height, world)
-            end
-            if entity.type == "player" then
-                player.load(world, entity.x, entity.y)
-                player_spawned = true
-            end
+    for _, entity in ipairs(spawn_layer.objects) do
+        if entity.type == "flag" then
+            Flag.new(entity.x, entity.y, entity.width, entity.height, world)
+        end
+        if entity.type == "player" then
+            player.load(world, entity.x, entity.y)
+            player_spawned = true
         end
     end
-
-    assert(
-        player_spawned,
-        string.format(
-            [[
+    if not player_spawned then
+        love.window.showMessageBox(
+            "Debug",
+            string.format(
+                [[
 ERROR: This map does not contain a player spawn point.
 In function game.spawn_entities: player_spawned: %s
 Current mapfile loaded: map%d.lua
-How to fix: Added a layer named "obj", add a point, set its type to "player" and rerun the game.
+How to fix: Add a layer named "obj", add a point, set its type to "player" and rerun the game.
 ---
 Kagari
 ]],
-            tostring(player_spawned),
-            game.current_map
+                tostring(player_spawned),
+                game.current_map
+            ),
+            "error",
+            true
         )
-    )
+    end
 end
 
 function game.draw_entities()
