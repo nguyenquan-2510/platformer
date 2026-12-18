@@ -5,10 +5,11 @@ local player = {}
 local img = love.graphics.newImage("assets/character.png")
 
 -- Callback function
-function player.load(world)
+function player.load(world, x, y)
     -- General properties
-    player.x = 100
-    player.y = 50
+    player.spawn_X, player.spawn_Y = x, y
+    player.x = player.spawn_X
+    player.y = player.spawn_Y
     player.width = 24
     player.height = 24
     player.rotation = 0
@@ -206,8 +207,8 @@ end
 
 function player.spawn()
     -- Reset the variables
-    player.x = 100
-    player.y = 50
+    player.x = player.spawn_X
+    player.y = player.spawn_Y
 
     player.vx, player.vy = 0, 0
 

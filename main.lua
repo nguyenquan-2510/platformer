@@ -23,7 +23,6 @@ function love.load()
     game.init_canva()
 
     game.spawn(WORLD)
-    player.load(WORLD)
     game.spawn_entities(WORLD)
 end
 

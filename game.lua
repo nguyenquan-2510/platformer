@@ -45,6 +45,10 @@ function game.spawn_entities(world)
         if entity.type == "flag" then
             Flag.new(entity.x, entity.y, entity.width, entity.height, world)
         end
+        if entity.type == "player" then
+            local player = require("entity.player")
+            player.load(world, entity.x, entity.y)
+        end
     end
 end
 
