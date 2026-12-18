@@ -12,7 +12,6 @@ love.window.setIcon(game_icon)
 --------
 
 local game = require("game")
-local player = require("entity.player")
 local camera = require("camera")
 
 function love.load()
@@ -29,9 +28,8 @@ end
 function love.update(dt)
     WORLD:update(dt)
     game.update(dt)
-    player.update(dt)
 
-    camera.set_position(player.x, player.y)
+    camera.update()
 end
 
 function love.draw()
@@ -42,7 +40,6 @@ function love.draw()
     -- Draw all the suff here !
     game.map_draw(camera.translateX, camera.translateY)
     game.draw_entities()
-    player.draw()
 
     camera.cancel()
 
@@ -51,16 +48,14 @@ end
 
 function love.keypressed(key)
     game.keypressed(key)
-    player.keypressed(key)
 end
 
 function begin_contact(a, b, contact)
     game.begin_contact(a, b, contact)
-    player.begin_contact(a, b, contact)
 end
 
 function end_contact(a, b, contact)
-    player.end_contact(a, b, contact)
+    game.end_contact(a, b, contact)
 end
 
 function pre_solve(a, b, contact) end

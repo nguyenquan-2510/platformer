@@ -1,6 +1,12 @@
 local camera = {}
 local game = require("game")
+local player = require("entity.player")
+
 camera.x, camera.y = 0, 0
+
+function camera.update()
+    camera.set_position(player.x, player.y)
+end
 
 function camera.set_position(x, y)
     local m = game.level.sti

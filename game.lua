@@ -2,14 +2,15 @@
 
 local map = require("map")
 local Flag = require("entity.flag")
+local player = require("entity.player")
+local settings = require("settings")
 local game = {}
 
 game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
 
 ---@type number
-game.current_map = 1
-game.debug_mode = false
+game.current_map = settings.current_map or 1
 
 ---@param world love.World
 function game.spawn(world)
@@ -23,6 +24,7 @@ end
 
 function game.update(dt)
     game.level:update(dt)
+    player.update(dt)
 end
 
 function game.next_level(world)
@@ -33,7 +35,7 @@ end
 function game.map_draw(tx, ty)
     game.level:draw(tx, ty)
 
-    if game.debug_mode then
+    if settings.debug_mode then
         game.level:draw_map_collision()
     end
 end
@@ -47,7 +49,6 @@ function game.spawn_entities(world)
             Flag.new(entity.x, entity.y, entity.width, entity.height, world)
         end
         if entity.type == "player" then
-            local player = require("entity.player")
             player.load(world, entity.x, entity.y)
             player_spawned = true
         end
@@ -72,10 +73,16 @@ end
 
 function game.draw_entities()
     Flag.draw_all_flags()
+    player.draw()
 end
 
 function game.begin_contact(a, b, contact)
     Flag.all_begin_contact(a, b, contact)
+    player.begin_contact(a, b, contact)
+end
+
+function game.end_contact(a, b, contact)
+    player.end_contact(a, b, contact)
 end
 
 -- Select the canva to draw everything put between begin_drawing() and end_drawing()
@@ -101,8 +108,9 @@ end
 
 function game.keypressed(key)
     if key == "z" then
-        game.debug_mode = not game.debug_mode
+        settings.debug_mode = not settings.debug_mode
     end
+    player.keypressed(key)
 end
 
 return game

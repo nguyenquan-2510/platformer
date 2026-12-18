@@ -1,3 +1,4 @@
+local settings = require("settings")
 local Flag = {}
 Flag.__index = Flag
 
@@ -19,8 +20,7 @@ function Flag.new(x, y, width, height, world)
 end
 
 function Flag:draw()
-    local game = require("game")
-    if game.debug_mode then
+    if settings.debug_mode then
         love.graphics.setColor(0, 1, 0, 1)
         love.graphics.polygon("line", self.physics.body:getWorldPoints(self.physics.shape:getPoints()))
         love.graphics.setColor(1, 1, 1, 1)

@@ -1,4 +1,4 @@
-local game = require("game")
+local settings = require("settings")
 -- The player
 local player = {}
 
@@ -231,7 +231,7 @@ function player.spawn()
 end
 
 function player.draw_player_hitbox()
-    if game.debug_mode then
+    if settings.debug_mode then
         love.graphics.setColor(1, 0, 0, 1)
         love.graphics.polygon("line", player.physics.body:getWorldPoints(player.physics.shape:getPoints()))
         love.graphics.setColor(1, 1, 1, 1)
