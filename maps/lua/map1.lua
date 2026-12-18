@@ -10,7 +10,7 @@ return {
   tilewidth = 18,
   tileheight = 18,
   nextlayerid = 5,
-  nextobjectid = 18,
+  nextobjectid = 19,
   properties = {},
   tilesets = {
     {
@@ -220,6 +220,20 @@ return {
           y = 72,
           width = 18,
           height = 36,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 18,
+          name = "player",
+          type = "player",
+          shape = "point",
+          x = 468,
+          y = 36,
+          width = 0,
+          height = 0,
           rotation = 0,
           opacity = 1,
           visible = true,

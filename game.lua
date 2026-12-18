@@ -8,7 +8,7 @@ game.virtual_width = 32 * 18
 game.virtual_height = 18 * 18
 
 ---@type number
-game.current_map = 2
+game.current_map = 1
 game.debug_mode = false
 
 ---@param world love.World
@@ -40,6 +40,7 @@ end
 
 function game.spawn_entities(world)
     local spawn_layer = game.level.sti.layers.obj
+    local player_spawned = false
 
     for _, entity in ipairs(spawn_layer.objects) do
         if entity.type == "flag" then
@@ -48,8 +49,25 @@ function game.spawn_entities(world)
         if entity.type == "player" then
             local player = require("entity.player")
             player.load(world, entity.x, entity.y)
+            player_spawned = true
         end
     end
+
+    assert(
+        player_spawned,
+        string.format(
+            [[
+ERROR: This map does not contain a player spawn point.
+In function game.spawn_entities: player_spawned: %s
+Current mapfile loaded: map%d.lua
+How to fix: Added a layer named "obj", add a point, set its type to "player" and rerun the game.
+---
+Kagari
+]],
+            tostring(player_spawned),
+            game.current_map
+        )
+    )
 end
 
 function game.draw_entities()

@@ -209,6 +209,8 @@ function player.spawn()
     -- Reset the variables
     player.x = player.spawn_X
     player.y = player.spawn_Y
+    player.scale_x = 1
+    player.scale_y = 1
 
     player.vx, player.vy = 0, 0
 
