@@ -47,6 +47,10 @@ function Flag.draw_all_flags()
     end
 end
 
+function Flag.clear()
+    flags_spawned = {}
+end
+
 function Flag.all_begin_contact(a, b, contact)
     for _, selected in ipairs(flags_spawned) do
         selected:begin_contact(a, b, contact)

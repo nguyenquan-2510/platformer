@@ -15,19 +15,13 @@ local game = require("game")
 local camera = require("camera")
 
 function love.load()
-    -- World initialization
-    WORLD = love.physics.newWorld(0, 2500, true)
-    WORLD:setCallbacks(begin_contact, end_contact, pre_solve)
-
     game.init_canva()
 
-    game.spawn(WORLD)
-    game.spawn_entities(WORLD)
+    game.load_level()
 end
 
 function love.update(dt)
-    WORLD:update(dt)
-    game.update(dt, WORLD)
+    game.update(dt)
 
     camera.update()
 end
@@ -57,5 +51,3 @@ end
 function end_contact(a, b, contact)
     game.end_contact(a, b, contact)
 end
-
-function pre_solve(a, b, contact) end

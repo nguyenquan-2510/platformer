@@ -16,12 +16,24 @@ game.virtual_height = 18 * 18
 ---@type number
 game.current_map = settings.start_map or 1
 
-game.toggle_next_level = false
+function game.load_level()
+    if game.world then
+        game.world:destroy()
+    end
+
+    Flag.clear()
+    Flag.touched = false
+
+    game.world = love.physics.newWorld(0, 2500, true)
+    game.world:setCallbacks(game.begin_contact, game.end_contact)
+
+    game.spawn()
+    game.spawn_entities()
+end
 
 -- Initialize the tile map
----@param world love.World
-function game.spawn(world)
-    game.level = map.new("maps/lua/map" .. game.current_map .. ".lua", world)
+function game.spawn()
+    game.level = map.new("maps/lua/map" .. game.current_map .. ".lua", game.world)
 end
 
 -- Create the game canva
@@ -29,22 +41,20 @@ function game.init_canva()
     game.canva = love.graphics.newCanvas(game.virtual_width, game.virtual_height)
 end
 
-function game.update(dt, world)
+function game.update(dt)
+    game.world:update(dt)
     game.level:update(dt)
     player.update(dt)
 
     if Flag.touched then
-        game.toggle_next_level = true
-        game.next_level(world)
+        game.next_level()
+        Flag.touched = false
     end
 end
 
-function game.next_level(world)
-    if game.toggle_next_level then
-        game.current_map = game.current_map + 1
-        game.spawn(world)
-        game.toggle_next_level = false
-    end
+function game.next_level()
+    game.current_map = game.current_map + 1
+    game.spawn()
 end
 
 function game.map_draw(tx, ty)
@@ -56,16 +66,16 @@ function game.map_draw(tx, ty)
 end
 
 -- Spawn objects and entities ( include the player )
-function game.spawn_entities(world)
+function game.spawn_entities()
     local spawn_layer = game.level.sti.layers.obj
     local player_spawned = false
 
     for _, entity in ipairs(spawn_layer.objects) do
         if entity.type == "flag" then
-            Flag.new(entity.x, entity.y, entity.width, entity.height, world)
+            Flag.new(entity.x, entity.y, entity.width, entity.height, game.world)
         end
         if entity.type == "player" then
-            player.load(world, entity.x, entity.y)
+            player.load(game.world, entity.x, entity.y)
             player_spawned = true
         end
     end
