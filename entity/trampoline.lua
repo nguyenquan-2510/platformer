@@ -6,6 +6,11 @@ trampoline.__index = trampoline
 
 local trampolines_generated = {}
 
+trampoline.frames = {
+    love.graphics.newImage("assets/trampoline/idle.png"),
+    love.graphics.newImage("assets/trampoline/trigger.png"),
+}
+
 function trampoline.new(x, y, width, height, world)
     local self = setmetatable({}, trampoline)
 
@@ -26,10 +31,7 @@ function trampoline.new(x, y, width, height, world)
 
     self.animation = {}
     self.animation.total = 2
-    self.animation.frames = {
-        love.graphics.newImage("assets/trampoline/idle.png"),
-        love.graphics.newImage("assets/trampoline/trigger.png"),
-    }
+    self.animation.frames = trampoline.frames
 
     self.animation.width, self.animation.height = self.animation.frames[1]:getDimensions()
 
@@ -81,8 +83,8 @@ function trampoline:begin_contact(a, b, contact)
         or (b == self.physics.fixture and a == player.physics.fixture)
     then
         self.timer = self.trigger_time
-        player.vy = (settings.trampoline.bounce_amount ~= nil) and -settings.trampoline.bounce_amount ~= nil
-            or -player.jump_amount * 3
+        local bounce_amount = settings.trampoline.bounce_amount or player.jump_amount * 3
+        player.vy = -bounce_amount
         player.jumps_left = 1
     end
 end
