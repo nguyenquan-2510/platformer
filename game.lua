@@ -32,7 +32,7 @@ function game.load_level()
 
     game.spawn()
     game.spawn_entities()
-    game.state = "ready"
+    game.state = "loading"
 end
 
 -- Initialize the tile map
