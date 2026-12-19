@@ -16,6 +16,11 @@ game.virtual_height = 18 * 18
 ---@type number
 game.current_map = settings.start_map or 1
 
+---@type "playing"|"loading" Current game status
+game.state = "playing"
+---@type boolean
+game.can_play = true
+
 function game.load_level()
     if game.world then
         game.world:destroy()
@@ -29,6 +34,8 @@ function game.load_level()
 
     game.spawn()
     game.spawn_entities()
+    game.state = "loading"
+    game.can_play = false
 end
 
 -- Initialize the tile map
