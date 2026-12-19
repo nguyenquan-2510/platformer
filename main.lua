@@ -21,7 +21,7 @@ function love.load()
 end
 
 function love.update(dt)
-    if game.state == "playing" and game.can_play then
+    if game.state == "playing" then
         game.update(dt)
 
         camera.update()
@@ -30,7 +30,9 @@ end
 
 function love.draw()
     game.begin_drawing()
-    if game.state == "playing" then
+    if game.state == "loading" then
+        -- Loading
+    else
         camera.apply()
         -- Draw all the suff here !
 
@@ -44,7 +46,7 @@ function love.draw()
 end
 
 function love.keypressed(key)
-    if game.state == "playing" and game.can_play then
+    if game.state == "playing" then
         game.keypressed(key)
     end
 
@@ -53,7 +55,7 @@ function love.keypressed(key)
     end
 
     if key == "e" then
-        game.can_play = not game.can_play
+        game.state = "ready"
     end
 end
 
