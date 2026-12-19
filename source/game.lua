@@ -102,6 +102,7 @@ function game.update(dt)
     game.world:update(dt)
     game.level:update(dt)
     player.update(dt)
+    trampoline.update_all(dt)
 
     if Flag.touched then
         game.next_level()
@@ -148,16 +149,19 @@ end
 
 function game.draw_entities()
     Flag.draw_all_flags()
+    trampoline.draw_all()
     player.draw()
 end
 
 function game.begin_contact(a, b, contact)
     Flag.all_begin_contact(a, b, contact)
+    trampoline.all_begin_contact(a, b, contact)
     player.begin_contact(a, b, contact)
 end
 
 function game.end_contact(a, b, contact)
     player.end_contact(a, b, contact)
+    trampoline.all_end_contact(a, b, contact)
 end
 
 function game.keypressed(key)
