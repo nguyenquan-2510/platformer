@@ -14,15 +14,7 @@ love.window.setIcon(game_icon)
 local game = require("game")
 local camera = require("camera")
 
-s = {
-    w = 0,
-    update = function(self, dt)
-        self.w = self.w + 1000 * dt
-        if self.w > game.canva:getWidth() then
-            game.state = "ready"
-        end
-    end,
-}
+local loading_screen = require("loading_screen")
 
 function love.load()
     game.init_canva()
@@ -31,9 +23,7 @@ function love.load()
 end
 
 function love.update(dt)
-    if game.state == "loading" then
-        s:update(dt)
-    end
+    loading_screen.update(dt)
 
     if game.state == "playing" then
         game.update(dt)
@@ -45,11 +35,10 @@ end
 
 function love.draw()
     game.begin_drawing()
-    if game.state == "loading" then
-        love.graphics.setColor(1, 0, 0, 1)
-        love.graphics.rectangle("fill", 0, 0, s.w, game.canva:getHeight())
-        love.graphics.setColor(1, 1, 1, 1)
-    else
+
+    loading_screen.draw_loading_screen()
+
+    if game.state ~= "loading" then
         camera.apply()
         -- Draw all the suff here !
 
@@ -58,6 +47,8 @@ function love.draw()
 
         camera.cancel()
     end
+
+    loading_screen.draw_loading_screen()
 
     game.end_drawing()
 end
