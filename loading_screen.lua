@@ -1,4 +1,5 @@
 local game = require("game")
+local settings = require("settings")
 
 local load = {}
 
@@ -23,7 +24,7 @@ end
 
 function load.draw_loading_screen()
     if game.state == "loading" then
-        love.graphics.setColor(0.52, 0.33, 0.24)
+        love.graphics.setColor(settings.color.load_effect or { 0.52, 0.33, 0.24 })
         love.graphics.rectangle("fill", 0, 0, load.w, game.canva:getHeight())
         for i = 1, math.ceil(game.canva:getHeight() / 36) do
             local y = 18 + 36 * (i - 1)

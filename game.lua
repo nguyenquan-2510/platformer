@@ -140,9 +140,9 @@ function game.begin_drawing()
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
     if game.state == "loading" then
-        love.graphics.clear(0.25, 0.5, 0.75, 1)
-    else
         love.graphics.clear(0.25, 0.75, 1, 1)
+    else
+        love.graphics.clear(settings.color.canva_bg or { 0.25, 0.75, 1, 1 })
     end
 end
 

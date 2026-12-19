@@ -13,4 +13,12 @@ return {
         -- Set multiple jump amount
         -- multiple_jump = 3,
     },
+
+    color = {
+        -- Gameplay background color
+        canva_bg = { 0.25, 0.75, 1, 1 },
+
+        -- Loading effect color
+        load_effect = { 0.52, 0.33, 0.24 },
+    },
 }
