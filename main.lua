@@ -14,6 +14,10 @@ love.window.setIcon(game_icon)
 local game = require("game")
 local camera = require("camera")
 
+local manager = {
+    start_game = false,
+}
+
 function love.load()
     game.init_canva()
 
@@ -21,27 +25,34 @@ function love.load()
 end
 
 function love.update(dt)
-    game.update(dt)
+    if manager.start_game then
+        game.update(dt)
 
-    camera.update()
+        camera.update()
+    end
 end
 
 function love.draw()
     game.begin_drawing()
+    if manager.start_game then
+        camera.apply()
 
-    camera.apply()
+        -- Draw all the suff here !
+        game.map_draw(camera.translate_x, camera.translate_y)
+        game.draw_entities()
 
-    -- Draw all the suff here !
-    game.map_draw(camera.translate_x, camera.translate_y)
-    game.draw_entities()
-
-    camera.cancel()
+        camera.cancel()
+    end
 
     game.end_drawing()
 end
 
 function love.keypressed(key)
     game.keypressed(key)
+
+    if key == "q" then
+        manager.start_game = not manager.start_game
+    end
 end
 
 function begin_contact(a, b, contact)
