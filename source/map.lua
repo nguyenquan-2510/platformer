@@ -1,4 +1,5 @@
 local STI = require("libs.sti")
+local settings = require("settings")
 local Map = {}
 Map.__index = Map
 
@@ -26,7 +27,7 @@ function Map:draw(tx, ty)
 end
 
 function Map:draw_map_collision()
-    love.graphics.setColor(1, 0, 0, 1)
+    love.graphics.setColor(settings.collision_hitbox_color or { 1, 0, 0, 1 })
     self.sti:box2d_draw()
     love.graphics.setColor(1, 1, 1, 1)
 end

@@ -2,8 +2,6 @@ local settings = require("settings")
 -- The player
 local player = {}
 
-local img = love.graphics.newImage("assets/character.png")
-
 -- Callback function
 function player.load(world, x, y)
     -- General properties
@@ -109,9 +107,9 @@ function player.keypressed(key)
     end
 
     -- Check spawn function
-    if key == "x" then
-        player.toggle_spawn = true
-    end
+    -- if key == "x" then
+    --     player.toggle_spawn = true
+    -- end
 end
 
 -- Methods

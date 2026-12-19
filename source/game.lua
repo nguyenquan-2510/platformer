@@ -5,6 +5,7 @@ local map = require("source.map")
 -- Entities and objects
 local Flag = require("entity.flag")
 local player = require("entity.player")
+local trampoline = require("entity.trampoline")
 
 local settings = require("settings")
 
@@ -18,6 +19,11 @@ game.current_map = settings.start_map or 1
 
 ---@type "playing" | "loading" | "ready" Current game status
 game.state = "loading"
+
+-- Create the game canva
+function game.init_canva()
+    game.canva = love.graphics.newCanvas(game.virtual_width, game.virtual_height)
+end
 
 function game.load_level()
     if game.world then
@@ -54,34 +60,6 @@ function game.spawn()
     game.level = map.new(map_dir, game.world)
 end
 
--- Create the game canva
-function game.init_canva()
-    game.canva = love.graphics.newCanvas(game.virtual_width, game.virtual_height)
-end
-
-function game.update(dt)
-    game.world:update(dt)
-    game.level:update(dt)
-    player.update(dt)
-
-    if Flag.touched then
-        game.next_level()
-    end
-end
-
-function game.next_level()
-    game.current_map = game.current_map + 1
-    game.load_level()
-end
-
-function game.map_draw(tx, ty)
-    game.level:draw(tx, ty)
-
-    if settings.debug_mode then
-        game.level:draw_map_collision()
-    end
-end
-
 -- Spawn objects and entities ( include the player )
 function game.spawn_entities()
     local spawn_layer = game.level.sti.layers.obj
@@ -94,6 +72,9 @@ function game.spawn_entities()
         if entity.type == "player" then
             player.load(game.world, entity.x, entity.y)
             player_spawned = true
+        end
+        if entity.type == "trampoline" then
+            trampoline.new(entity.x, entity.y, entity.width, entity.height, game.world)
         end
     end
     if not player_spawned and settings.debug_mode then
@@ -117,18 +98,19 @@ Kagari
     end
 end
 
-function game.draw_entities()
-    Flag.draw_all_flags()
-    player.draw()
+function game.update(dt)
+    game.world:update(dt)
+    game.level:update(dt)
+    player.update(dt)
+
+    if Flag.touched then
+        game.next_level()
+    end
 end
 
-function game.begin_contact(a, b, contact)
-    Flag.all_begin_contact(a, b, contact)
-    player.begin_contact(a, b, contact)
-end
-
-function game.end_contact(a, b, contact)
-    player.end_contact(a, b, contact)
+function game.next_level()
+    game.current_map = game.current_map + 1
+    game.load_level()
 end
 
 -- Select the canva to draw everything put between begin_drawing() and end_drawing()
@@ -154,6 +136,28 @@ function game.end_drawing()
     local offset_x = (screen_width - game.virtual_width * game.scale) / 2
     local offset_y = (screen_height - game.virtual_height * game.scale) / 2
     love.graphics.draw(game.canva, 0 + offset_x, 0 + offset_y, 0, game.scale, game.scale)
+end
+
+function game.map_draw(tx, ty)
+    game.level:draw(tx, ty)
+
+    if settings.debug_mode then
+        game.level:draw_map_collision()
+    end
+end
+
+function game.draw_entities()
+    Flag.draw_all_flags()
+    player.draw()
+end
+
+function game.begin_contact(a, b, contact)
+    Flag.all_begin_contact(a, b, contact)
+    player.begin_contact(a, b, contact)
+end
+
+function game.end_contact(a, b, contact)
+    player.end_contact(a, b, contact)
 end
 
 function game.keypressed(key)

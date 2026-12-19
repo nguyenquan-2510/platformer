@@ -12,15 +12,10 @@ return {
     -- Set the initial map to spawn
     -- start_map = 1,
 
-    player = {
-        -- Rectangular hitbox size
-        hitbox = {
-            width = 16,
-            height = 24,
-        },
-        -- Set multiple jump amount, the default value is 3
-        -- multiple_jump = 3,
-    },
+    ---@type Color
+    obj_hitbox_color = { 0, 1, 0, 1 },
+    ---@type Color
+    collision_hitbox_color = { 1, 0, 0, 1 },
 
     color = {
         ---@type Color
@@ -30,5 +25,15 @@ return {
         ---@type Color
         -- Loading effect color, the default color is (0.52, 0.33, 0.24)
         load_effect = { 0.52, 0.33, 0.24 },
+    },
+
+    player = {
+        -- Rectangular hitbox size
+        hitbox = {
+            width = 16,
+            height = 24,
+        },
+        -- Set multiple jump amount, the default value is 3
+        -- multiple_jump = 3,
     },
 }
