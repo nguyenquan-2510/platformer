@@ -36,8 +36,6 @@ end
 function love.draw()
     game.begin_drawing()
 
-    loading_screen.draw_loading_screen()
-
     if game.state ~= "loading" then
         camera.apply()
         -- Draw all the suff here !
