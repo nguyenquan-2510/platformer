@@ -26,7 +26,7 @@ end
 
 function love.update(dt)
     if manager.start_game then
-        game.update(dt)
+        game.update()
 
         camera.update()
     end
@@ -48,7 +48,9 @@ function love.draw()
 end
 
 function love.keypressed(key)
-    game.keypressed(key)
+    if manager.start_game then
+        game.keypressed(key)
+    end
 
     if key == "q" then
         manager.start_game = not manager.start_game
