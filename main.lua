@@ -11,10 +11,10 @@ local game_icon = love.image.newImageData("assets/icon.png")
 love.window.setIcon(game_icon)
 --------
 
-local game = require("game")
-local camera = require("camera")
+local game = require("source.game")
+local camera = require("source.camera")
 
-local loading_screen = require("loading_screen")
+local loading_screen = require("source.loading_screen")
 
 function love.load()
     game.init_canva()
@@ -54,10 +54,6 @@ end
 function love.keypressed(key)
     if game.state == "playing" then
         game.keypressed(key)
-    end
-
-    if key == "q" then
-        game.state = (game.state ~= "ready") and "ready" or "loading"
     end
 end
 

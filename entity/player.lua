@@ -30,14 +30,10 @@ function player.load(world, x, y)
     player.animation.run = { frames = {}, total = 2 }
 
     player.animation.list = { "idle", "run" }
-    for id, state in ipairs(player.animation.list) do
-        local counter = 0
-        local cut_x = counter * player.width
+    for _, state in ipairs(player.animation.list) do
         for k = 1, player.animation[state].total do
-            local frame = love.graphics.newQuad(cut_x, 0, player.width, player.height, img)
+            local frame = love.graphics.newImage("assets/player/frame_" .. k .. ".png")
             player.animation[state].frames[k] = frame
-            counter = counter + 1
-            cut_x = counter * player.width
         end
     end
 
@@ -92,7 +88,6 @@ end
 function player.draw()
     local ox, oy = player.width / 2, player.height / 2
     love.graphics.draw(
-        img,
         player.animation.current,
         player.x,
         player.y,

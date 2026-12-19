@@ -1,4 +1,4 @@
-local game = require("game")
+local game = require("source.game")
 local settings = require("settings")
 
 local load = {}

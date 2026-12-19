@@ -1,6 +1,6 @@
 -- Levels and game management
 
-local map = require("map")
+local map = require("source.map")
 
 -- Entities and objects
 local Flag = require("entity.flag")

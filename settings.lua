@@ -1,3 +1,11 @@
+---------------------------------------------------------------
+-- Settings in this file override the default configurations --
+---------------------------------------------------------------
+
+-- Color data type, including 4 components: R(ed) G(reen) B(lue) A(lpha).
+-- The alpha value can be omitted
+---@alias Color {r:number , g:number, b:number, a?:number}
+
 return {
     debug_mode = false,
 
@@ -10,15 +18,17 @@ return {
             width = 16,
             height = 24,
         },
-        -- Set multiple jump amount
+        -- Set multiple jump amount, the default value is 3
         -- multiple_jump = 3,
     },
 
     color = {
-        -- Gameplay background color
+        ---@type Color
+        -- Gameplay background color, the dafault color is (0.25, 0.75, 1, 1)
         canva_bg = { 0.25, 0.75, 1, 1 },
 
-        -- Loading effect color
+        ---@type Color
+        -- Loading effect color, the default color is (0.52, 0.33, 0.24)
         load_effect = { 0.52, 0.33, 0.24 },
     },
 }

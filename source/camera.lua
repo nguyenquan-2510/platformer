@@ -1,5 +1,5 @@
 local camera = {}
-local game = require("game")
+local game = require("source.game")
 local player = require("entity.player")
 
 camera.x, camera.y = 0, 0
