@@ -36,7 +36,8 @@ function trampoline.new(x, y, width, height, world)
     self.animation.current_frame_id = 1
     self.animation.current_frame = self.animation.frames[self.animation.current_frame_id]
 
-    self.is_triggered = false
+    self.timer = 0
+    self.trigger_time = settings.trampoline.trigger_time or 0.75
 
     table.insert(trampolines_generated, self)
 end
@@ -47,9 +48,11 @@ function trampoline:set_frame(frame_id)
 end
 
 function trampoline:update(dt)
-    if self.is_triggered then
+    if self.timer > 0 then
+        self.timer = self.timer - dt
         self:set_frame(2)
     else
+        self.timer = 0
         self:set_frame(1)
     end
 end
@@ -73,30 +76,28 @@ function trampoline:draw()
 end
 
 function trampoline:begin_contact(a, b, contact)
-    if a == self.physics.fixture and b == player.physics.fixture then
-        self.is_triggered = true
-    elseif b == self.physics.fixture and a == player.physics.fixture then
-        self.is_triggered = true
+    if
+        (a == self.physics.fixture and b == player.physics.fixture)
+        or (b == self.physics.fixture and a == player.physics.fixture)
+    then
+        self.timer = self.trigger_time
+        player.vy = (settings.trampoline.bounce_amount ~= nil) and -settings.trampoline.bounce_amount ~= nil
+            or -player.jump_amount * 3
+        player.jumps_left = 1
     end
 end
 
-function trampoline:end_contact(a, b, contact)
-    if a == self.physics.fixture and b == player.physics.fixture then
-        self.is_triggered = false
-    elseif b == self.physics.fixture and a == player.physics.fixture then
-        self.is_triggered = false
-    end
-end
+function trampoline:end_contact(a, b, contact) end
 
 function trampoline.all_begin_contact(a, b, contact)
     for _, select in ipairs(trampolines_generated) do
-        select:begin_contact()
+        select:begin_contact(a, b, contact)
     end
 end
 
 function trampoline.all_end_contact(a, b, contact)
     for _, select in ipairs(trampolines_generated) do
-        select:end_contact()
+        select:end_contact(a, b, contact)
     end
 end
 
@@ -110,6 +111,10 @@ function trampoline.draw_all()
     for _, select in ipairs(trampolines_generated) do
         select:draw()
     end
+end
+
+function trampoline.clear()
+    trampolines_generated = {}
 end
 
 return trampoline

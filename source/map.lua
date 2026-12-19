@@ -11,6 +11,8 @@ function Map.new(map_file, world)
     local collision_layer = self.sti.layers.solid
     local object_layer = self.sti.layers.obj
 
+    collision_layer.properties.collidable = true
+
     collision_layer.visible = false
     object_layer.visible = false
 

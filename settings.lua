@@ -10,7 +10,7 @@ return {
     debug_mode = false,
 
     -- Set the initial map to spawn
-    -- start_map = 1,
+    start_map = 3,
 
     ---@type Color
     obj_hitbox_color = { 0, 1, 0, 1 },
@@ -33,7 +33,21 @@ return {
             width = 16,
             height = 24,
         },
+
         -- Set multiple jump amount, the default value is 3
         -- multiple_jump = 3,
+
+        -- Set the y velocity of the player when jumping, the default value is 420
+        -- jump_amount = 420,
+    },
+
+    trampoline = {
+        ---@type number
+        -- The time that the trampoline stay triggered, the default value is 0.75
+        trigger_time = 0.3,
+
+        -- Bouce the player upward, this value is set directly to the Y velocity of the player
+        -- The default value is 3 * player.jump_amount
+        -- bounce_amount = 420 * 3,
     },
 }

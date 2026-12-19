@@ -46,7 +46,7 @@ function player.load(world, x, y)
     player.acceleration = 900
     player.gravity = 1600
     player.friction = 1200
-    player.jump_amount = 420
+    player.jump_amount = settings.player.jump_amount or 420
 
     -- Physics declaration
     player.physics = {}

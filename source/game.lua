@@ -31,6 +31,7 @@ function game.load_level()
     end
 
     Flag.clear()
+    trampoline.clear()
     Flag.reset()
 
     game.world = love.physics.newWorld(0, 2500, true)
