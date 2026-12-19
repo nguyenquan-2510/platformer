@@ -59,13 +59,7 @@ function love.keypressed(key)
     end
 
     if key == "q" then
-        if game.state == "playing" then
-            game.state = "loading"
-        elseif game.state == "loading" then
-            game.state = "ready"
-        elseif game.state == "ready" then
-            game.state = "playing"
-        end
+        game.state = (game.state ~= "ready") and "ready" or "loading"
     end
 end
 

@@ -40,7 +40,14 @@ function game.spawn()
     local map_dir = "maps/lua/map" .. game.current_map .. ".lua"
 
     if not love.filesystem.getInfo(map_dir) then
-        love.window.showMessageBox("Maybe a w@rning", "Cannot find mapfile: " .. map_dir .. ". Fall back to map 1")
+        if settings.debug_mode then
+            love.window.showMessageBox(
+                "Maybe a w@rning",
+                "Cannot find mapfile: " .. map_dir .. ". Fall back to map 1",
+                "warning"
+            )
+            love.timer.step()
+        end
         game.current_map = 1
         map_dir = "maps/lua/map" .. game.current_map .. ".lua"
     end
@@ -89,7 +96,7 @@ function game.spawn_entities()
             player_spawned = true
         end
     end
-    if not player_spawned then
+    if not player_spawned and settings.debug_mode then
         love.window.showMessageBox(
             "Debug",
             string.format(
@@ -133,7 +140,7 @@ function game.begin_drawing()
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
     if game.state == "loading" then
-        love.graphics.clear(0.75, 0, 0, 1)
+        love.graphics.clear(0.25, 0.25, 0.25, 1)
     else
         love.graphics.clear(0.25, 0.75, 1, 1)
     end
