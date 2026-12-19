@@ -37,7 +37,14 @@ end
 
 -- Initialize the tile map
 function game.spawn()
-    game.level = map.new("maps/lua/map" .. game.current_map .. ".lua", game.world)
+    local map_dir = "maps/lua/map" .. game.current_map .. ".lua"
+
+    if not love.filesystem.getInfo(map_dir) then
+        love.window.showMessageBox("Maybe a w@rning", "Cannot find mapfile: " .. map_dir .. ". Fall back to map 1")
+        game.current_map = 1
+        map_dir = "maps/lua/map" .. game.current_map .. ".lua"
+    end
+    game.level = map.new(map_dir, game.world)
 end
 
 -- Create the game canva
@@ -125,7 +132,11 @@ function game.begin_drawing()
     -- Everything should be drawn onto the canva
     love.graphics.setCanvas(game.canva)
     -- Canva's background color
-    love.graphics.clear(0.25, 0.75, 1, 1)
+    if game.state == "loading" then
+        love.graphics.clear(0.75, 0, 0, 1)
+    else
+        love.graphics.clear(0.25, 0.75, 1, 1)
+    end
 end
 
 -- Draw everything to the main screen
