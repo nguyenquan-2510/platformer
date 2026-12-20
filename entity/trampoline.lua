@@ -84,6 +84,7 @@ function trampoline:begin_contact(a, b, contact)
     then
         self.timer = self.trigger_time
         local bounce_amount = settings.trampoline.bounce_amount or player.jump_amount * 3
+
         player.vy = -bounce_amount
         player.jumps_left = 1
     end

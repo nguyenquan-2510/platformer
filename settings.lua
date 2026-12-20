@@ -6,7 +6,7 @@
 return {
     debug_mode = false,
 
-    -- start_map = 1,
+    start_map = 4,
 
     -- obj_hitbox_color = { 0, 1, 0, 1 },
 
