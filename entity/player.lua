@@ -235,7 +235,7 @@ end
 
 function player.draw_player_hitbox()
     if settings.debug_mode then
-        love.graphics.setColor(1, 0, 0, 1)
+        love.graphics.setColor(settings.obj_hitbox_color or { 0, 1, 0, 1 })
         love.graphics.polygon("line", player.physics.body:getWorldPoints(player.physics.shape:getPoints()))
         love.graphics.setColor(1, 1, 1, 1)
     end
