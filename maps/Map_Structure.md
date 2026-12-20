@@ -13,4 +13,4 @@ The size of it should be 18x18
 
 [Return to readme.md]
 
-[Return to readme.md]: README.md
+[Return to readme.md]: ../README.md
