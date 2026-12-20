@@ -2,37 +2,42 @@
 -- Settings in this file override the default configurations --
 ---------------------------------------------------------------
 
+-- Put your configurations here
 ---@type Settings
+local Settings = {
+    debug_mode = true,
+}
+
+if Settings.player then
+    if not Settings.player.hitbox then
+        Settings.player.hitbox = {}
+    end
+else
+    Settings.player = { hitbox = {} }
+end
+
+if Settings.color then
+else
+    Settings.color = {}
+end
+
+if not Settings.trampoline then
+    Settings.trampoline = {}
+end
+
 return {
-    debug_mode = false,
+    debug_mode = Settings.debug_mode or false,
 
-    start_map = 4,
+    start_map = Settings.start_map or 1,
 
-    -- obj_hitbox_color = { 0, 1, 0, 1 },
+    color = Settings.color,
 
-    -- collision_hitbox_color = { 1, 0, 0, 1 },
+    obj_hitbox_color = Settings.obj_hitbox_color or { 0, 1, 0, 1 },
+    collision_hitbox_color = Settings.collision_hitbox_color or { 1, 0, 0, 1 },
 
-    color = {
-        -- canva_bg = { 0.25, 0.75, 1, 1 },
+    player = Settings.player,
 
-        -- load_effect = { 0.52, 0.33, 0.24 },
-    },
-
-    player = {
-        hitbox = {
-            width = 16,
-            height = 24,
-        },
-
-        -- multiple_jump = 3,
-
-        -- jump_amount = 420,
-    },
-
-    trampoline = {
-        -- trigger_time = 0.75,
-        -- bounce_amount = 420 * 3,
-    },
+    trampoline = Settings.trampoline,
 }
 
 --- LuaLS annotation, do not delete these lines :)
@@ -54,10 +59,10 @@ return {
 ---@field load_effect? Color Loading effect color, the default color is {0.52, 0.33, 0.24}
 
 ---@class Settings
----@field debug_mode boolean Toggle debug mode. By default, it is disabled
+---@field debug_mode? boolean Toggle debug mode. By default, it is disabled
 ---@field start_map? integer Choose the initial map to spawn, the default is map 1
 ---@field obj_hitbox_color? Color The color of objects and entities hitboxes in debug mode, the default color is {0, 1, 0, 1}
 ---@field collision_hitbox_color? Color The color of walls and ground in debug mode, the default color is {1, 0, 0, 1}
----@field color ColorSettings
----@field player PlayerSettings Player settings
----@field trampoline TrampolineSettings Trampoline settings
+---@field color? ColorSettings
+---@field player? PlayerSettings Player settings
+---@field trampoline? TrampolineSettings Trampoline settings

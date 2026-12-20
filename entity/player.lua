@@ -51,7 +51,7 @@ function player.load(world, x, y)
     -- Physics declaration
     player.physics = {}
 
-    player.physics.hitbox = { width = settings.player.hitbox.width or 24, height = settings.player.hitbox.height or 24 }
+    player.physics.hitbox = { width = settings.player.hitbox.width or 18, height = settings.player.hitbox.height or 24 }
 
     player.physics.body = love.physics.newBody(world, player.x, player.y, "dynamic")
     player.physics.shape = love.physics.newRectangleShape(player.physics.hitbox.width, player.physics.hitbox.height)
